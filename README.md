@@ -1,4 +1,4 @@
-# Anchor Ports
+# Anchor Ports - ポート番号の早見表
 
 <!-- tech-stack:start (auto-generated) -->
 <p align="center">
@@ -7,21 +7,34 @@
 </p>
 <!-- tech-stack:end -->
 
-Network port guide built with Astro and Tailwind CSS v4.
+主要なポート番号を「停泊地」に見立てた早見表。何のための番号か、別の用途で使うと何が起きるかを並べて引ける。
 
-## Structure
+**開く**: https://torifo.github.io/anchor-ports/
 
-- `astro.config.mjs`: GitHub Pages base path for `https://torifo.github.io/anchor-ports/`.
-- `src/styles/global.css`: Tailwind v4 CSS-first theme, cyber chart grid, neon effects, strict borders, and reserved-area hatching.
-- `src/data/ports.ts`: Main port ledger with sanctuary and collision-cost copy.
-- `src/pages/index.astro`: First-screen usable port ledger.
+<p align="center">
+  <img src="docs/images/top.webp" alt="海図のような青い画面に、22 番の SSH・53 番の DNS・80 番の HTTP の札が、用途と奪った場合の代償つきで並ぶ" width="820">
+</p>
 
-## Commands
+## 技術
 
-```bash
+Astro・TypeScript・Tailwind CSS v4 の静的サイト。`main` への push で、GitHub Actions が GitHub Pages に公開する。
+
+## 手元で動かす
+
+```sh
 npm install
 npm run dev
 npm run build
 ```
 
-GitHub Pages deploys from `.github/workflows/deploy.yml`.
+## 構成
+
+- [src/data/ports.ts](src/data/ports.ts) — ポートの一覧。番号・用途・奪った場合の代償・重さ
+- [src/pages/index.astro](src/pages/index.astro) — 早見表の画面
+- [src/styles/global.css](src/styles/global.css) — 海図の格子・光・予約済みの斜線の見た目
+- [astro.config.mjs](astro.config.mjs) — GitHub Pages で配るときのパス
+
+## 姉妹サイト
+
+- [slate-errors](https://torifo.github.io/slate-errors/) — 放課後の黒板で、HTTP エラーを学び直す
+- [prism-flags](https://torifo.github.io/prism-flags/) — 同じフラグがツールによってどう変わるかを見比べる
