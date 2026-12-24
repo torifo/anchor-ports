@@ -1,0 +1,6 @@
+---
+// 日本語の文を、語の途中で折り返さないよう、ひらがな・読点の次だけで折る
+interface Props { text: string; }
+const phrases = Astro.props.text.split(/(?<=[ぁ-ん、。])(?=[^ぁ-んー、。）」\s])/);
+---
+<span class="break-keep wrap-anywhere">{phrases.map((p) => <>{p}<wbr /></>)}</span>

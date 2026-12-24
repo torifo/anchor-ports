@@ -2,6 +2,9 @@
 import "../styles/global.css";
 
 const { title = "Anchor Ports" } = Astro.props;
+const description =
+  "ネットワークのポート番号を、有限の停泊地に見立てて読む航海図。22・53・80・443 など主要な 8 つの使い道と、奪った場合の代償。";
+const home = new URL(import.meta.env.BASE_URL.replace(/\/?$/, "/"), Astro.site);
 ---
 
 <!doctype html>
@@ -9,11 +12,19 @@ const { title = "Anchor Ports" } = Astro.props;
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta
-      name="description"
-      content="Anchor Ports is a cyber nautical guide to network port order, collision risk, and finite resource management."
-    />
+    <meta name="description" content={description} />
+    <meta name="theme-color" content="#001a33" />
     <title>{title}</title>
+    <link rel="canonical" href={home.href} />
+    <link rel="icon" href={`${home.pathname}favicon.svg`} type="image/svg+xml" />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content={home.href} />
+    <meta property="og:image" content={`${home.href}og.jpg`} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta name="twitter:card" content="summary_large_image" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
@@ -22,6 +33,7 @@ const { title = "Anchor Ports" } = Astro.props;
     />
   </head>
   <body class="min-h-screen bg-abyss text-mist antialiased">
+    <a href="#main" class="skip-link">本文へ</a>
     <slot />
   </body>
 </html>

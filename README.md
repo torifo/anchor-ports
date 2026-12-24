@@ -29,9 +29,9 @@ npm run build
 
 ## 構成
 
-- [src/data/ports.ts](src/data/ports.ts) — ポートの一覧。番号・用途・奪った場合の代償・重さ
+- [src/data/ports.ts](src/data/ports.ts) — ポートの一覧。番号・用途・奪った場合の代償・危険度。TCP・UDP は [IANA の一覧](https://www.iana.org/assignments/service-names-port-numbers/)に合わせ、登録があっても実際には使われない UDP は「登録のみ」と書く
 - [src/pages/index.astro](src/pages/index.astro) — 早見表の画面
-- [src/styles/global.css](src/styles/global.css) — 海図の格子・光・予約済みの斜線の見た目
+- [src/styles/global.css](src/styles/global.css) — 海図の格子・光・危険度が最大の札に付く斜線の見た目
 - [astro.config.mjs](astro.config.mjs) — GitHub Pages で配るときのパス
 
 ## 姉妹サイト
