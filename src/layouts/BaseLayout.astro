@@ -5,6 +5,9 @@ const { title = "Anchor Ports" } = Astro.props;
 const description =
   "ネットワークのポート番号を、有限の停泊地に見立てて読む航海図。22・53・80・443 など主要な 8 つの使い道と、奪った場合の代償。";
 const home = new URL(import.meta.env.BASE_URL.replace(/\/?$/, "/"), Astro.site);
+// AdSense の番号は、riumu.net をまとめて組み立てるとき（slate-errors の portal/build.py）にだけ渡る
+const adClient = import.meta.env.PUBLIC_ADSENSE_CLIENT;
+const adAuto = import.meta.env.PUBLIC_ADSENSE_AUTO;
 ---
 
 <!doctype html>
@@ -31,6 +34,10 @@ const home = new URL(import.meta.env.BASE_URL.replace(/\/?$/, "/"), Astro.site);
       href="https://fonts.googleapis.com/css2?family=Finger+Paint&family=JetBrains+Mono:wght@400;600;700&family=Kiwi+Maru:wght@400;500&family=Pirata+One&display=swap"
       rel="stylesheet"
     />
+    {adClient && <meta name="google-adsense-account" content={adClient} />}
+    {adClient && adAuto && (
+      <script is:inline async src={`https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=${adClient}`} crossorigin="anonymous"></script>
+    )}
   </head>
   <body class="min-h-screen bg-abyss text-mist antialiased">
     <a href="#main" class="skip-link">本文へ</a>

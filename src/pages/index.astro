@@ -59,7 +59,7 @@ const severity = {
           </article>
         ))}
 
-        <a href="https://torifo.github.io/slate-errors/" class="slate-twin-link mt-4">
+        <a href="/slate-errors/" class="slate-twin-link mt-4">
           <span class="slate-twin-link__label">双子のサイト</span>
           <span class="slate-twin-link__title">Slate Errors</span>
           <span class="slate-twin-link__copy break-keep">放課後の黒板で、<wbr />HTTPエラーを学び直す。</span>
@@ -68,4 +68,12 @@ const severity = {
       </div>
     </section>
   </main>
+  {/* riumu.net の頁（slate-errors の portal/）。astro dev では開けない */}
+  <footer class="bg-deep px-5 py-6">
+    <nav aria-label="サイトについて" class="flex flex-wrap justify-center gap-x-6 font-mono text-sm text-mist/80">
+      {[["/", "riumu.net"], ["/about/", "運営者"], ["/contact/", "お問い合わせ"], ["/privacy/", "プライバシーポリシー"]].map(([href, text]) => (
+        <a href={href} class="inline-flex min-h-11 items-center underline decoration-moon-dim/60 underline-offset-4 hover:text-moon focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-mist">{text}</a>
+      ))}
+    </nav>
+  </footer>
 </BaseLayout>

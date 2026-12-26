@@ -22,22 +22,14 @@ jobs:
       - name: Checkout
         uses: actions/checkout@v4
 
-      - name: Setup Node
-        uses: actions/setup-node@v4
-        with:
-          node-version: 22
-          cache: npm
-
-      - name: Install dependencies
-        run: npm ci
-
-      - name: Build
-        run: npm run build
+      # 公開先は riumu.net に移った。GitHub Pages には、転送の頁だけを置く
+      - name: Use the redirect for unknown paths too
+        run: cp moved/index.html moved/404.html
 
       - name: Upload artifact
         uses: actions/upload-pages-artifact@v3
         with:
-          path: dist
+          path: moved
 
   deploy:
     environment:
