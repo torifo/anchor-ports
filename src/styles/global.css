@@ -2,7 +2,7 @@
 
 @theme {
   --font-pirata: "Pirata One", cursive;
-  --font-mono: "JetBrains Mono", "Hiragino Sans", "Yu Gothic", "Noto Sans JP", monospace;
+  --font-mono: "JetBrains Mono", Menlo, "Droid Sans Mono", Consolas, "Hiragino Sans", "Yu Gothic", "Noto Sans JP", monospace;
   --font-chalk: "Finger Paint", "Kiwi Maru", system-ui, sans-serif;
   --font-slate: "Kiwi Maru", "Hiragino Maru Gothic ProN", "Yu Gothic", system-ui, sans-serif;
 
@@ -36,6 +36,7 @@
 
   html {
     background: #001a33;
+    color-scheme: dark;
   }
 
   body {
@@ -187,7 +188,7 @@
     font-size: 0.875rem;
     gap: 0.45rem;
     min-height: 2.75rem;
-    padding: 0 0.7rem;
+    padding: 0 0.6rem;
     text-decoration: none;
     transition: background-color 0.2s, border-color 0.2s, transform 0.2s;
   }
