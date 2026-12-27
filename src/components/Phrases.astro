@@ -1,6 +1,8 @@
 ---
-// 日本語の文を、語の途中で折り返さないよう、ひらがな・読点の次だけで折る
+// 日本語の文を、語の途中で折り返さないよう、ひらがな・読点の次だけで折る。
+// 「引き取る」「使い方」のように、送りがなの次に漢字が続いて 1 つの語になる所は折らない（slate-errors の phrases.mjs と同じ決まり）
 interface Props { text: string; }
-const phrases = Astro.props.text.split(/(?<=[ぁ-ん、。])(?=[^ぁ-んー、。）」\s])/);
+const COMPOUND = "(?<=[一-鿿][きぎしちびみりえけげべめれ]|[使問食払洗追]い|っ)[一-鿿]";
+const phrases = Astro.props.text.split(new RegExp(`(?<=[ぁ-ん、。])(?!${COMPOUND})(?=[^ぁ-んー、。）」\\s])`));
 ---
 <span class="break-keep wrap-anywhere">{phrases.map((p) => <>{p}<wbr /></>)}</span>

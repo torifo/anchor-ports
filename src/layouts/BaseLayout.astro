@@ -3,7 +3,7 @@ import "../styles/global.css";
 
 const { title = "Anchor Ports" } = Astro.props;
 const description =
-  "ネットワークのポート番号を、有限の停泊地に見立てて読む航海図。22・53・80・443 など主要な 8 つの使い道と、奪った場合の代償。";
+  "22（SSH）・80（HTTP）・443（HTTPS）・3306（MySQL）・3389（RDP）など、よく出会うポート番号の早見表。用途、TCP と UDP の別、外へ開けたときの危険、開けてよい相手を、航海図に見立てて 1 ページで引けます。";
 const home = new URL(import.meta.env.BASE_URL.replace(/\/?$/, "/"), Astro.site);
 // AdSense の番号は、riumu.net をまとめて組み立てるとき（slate-errors の portal/build.py）にだけ渡る
 const adClient = import.meta.env.PUBLIC_ADSENSE_CLIENT;
@@ -31,9 +31,11 @@ const adAuto = import.meta.env.PUBLIC_ADSENSE_AUTO;
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
-      href="https://fonts.googleapis.com/css2?family=Finger+Paint&family=JetBrains+Mono:wght@400;600;700&family=Kiwi+Maru:wght@400;500&family=Pirata+One&display=swap"
+      href="https://fonts.googleapis.com/css2?family=Finger+Paint&family=JetBrains+Mono:wght@400;700&family=Kiwi+Maru&family=Pirata+One&display=swap"
       rel="stylesheet"
     />
+    {/* スクリプトが動かないときは、絞り込みの欄を出さない（一覧から飛べる） */}
+    <noscript><style is:inline>[data-search]{display:none}</style></noscript>
     {adClient && <meta name="google-adsense-account" content={adClient} />}
     {adClient && adAuto && (
       <script is:inline async src={`https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=${adClient}`} crossorigin="anonymous"></script>
