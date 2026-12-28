@@ -12,7 +12,7 @@
 **開く**: https://riumu.net/anchor-ports/
 
 <p align="center">
-  <img src="docs/images/top.webp" alt="海図のような青い画面に、左に番号の一覧と検索の欄、右に 21 番の FTP・22 番の SSH の札が、用途と奪った場合の代償つきで並ぶ" width="820">
+  <img src="docs/images/top.webp" alt="海図のような青い画面。上に検索の欄と、外洋から自分の船までの港の海図。下に番号の一覧と、21 番の FTP の札が並ぶ" width="820">
 </p>
 
 ## 技術
@@ -32,8 +32,9 @@ npm test         # 番号の重複・一覧の抜け・絞り込みの確かめ
 
 - [src/data/ports.ts](src/data/ports.ts) — ポートの一覧。番号・用途・奪った場合の代償・危険度・入港を許す相手と、一覧の分け方。TCP・UDP は [IANA の一覧](https://www.iana.org/assignments/service-names-port-numbers/)に合わせ、登録があっても実際には使われないほうは「登録のみ」、登録と違う用途が広まった番号は「慣習で使う番号」と書く
 - [src/pages/index.astro](src/pages/index.astro) — 早見表の画面と、困ったときの手引き
+- [src/components/HarborChart.astro](src/components/HarborChart.astro) — 港の海図。番号の場所が「開けてよい範囲」で、札の「入港を許す相手」と合わせる
 - [src/data/search.ts](src/data/search.ts) — 絞り込みの決まり
-- [src/styles/global.css](src/styles/global.css) — 海図の格子・光・危険度が最大の札に付く斜線の見た目
+- [src/styles/global.css](src/styles/global.css) — 海図の格子・光・危険度が最大の札に付く斜線の帯の見た目
 - [astro.config.mjs](astro.config.mjs) — 公開先の住所とパス
 
 ## 姉妹サイト

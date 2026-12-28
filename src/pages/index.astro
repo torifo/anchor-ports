@@ -1,5 +1,6 @@
 ---
 import BaseLayout from "../layouts/BaseLayout.astro";
+import HarborChart from "../components/HarborChart.astro";
 import Phrases from "../components/Phrases.astro";
 import { ports, seas } from "../data/ports";
 
@@ -17,8 +18,9 @@ const h3 = "font-mono text-base font-bold text-cyan";
 
 <BaseLayout title="ポート番号の早見表：用途と危険度 | Anchor Ports">
   <main id="main" class="chart-grid relative isolate min-h-screen">
-    <div class="mx-auto grid w-full max-w-7xl grid-cols-[minmax(0,1fr)] gap-6 px-5 py-8 sm:px-8 lg:grid-cols-[minmax(0,0.9fr)_minmax(0,1.1fr)] lg:gap-10 lg:px-10 lg:py-10">
-      <div class="chart-panel border-strict bg-panel/70 p-5 shadow-neon backdrop-blur-sm sm:p-7 lg:sticky lg:top-4 lg:self-start">
+    <div class="mx-auto grid w-full max-w-7xl grid-cols-[minmax(0,1fr)] gap-5 px-5 py-8 sm:px-8 lg:grid-cols-[minmax(0,0.9fr)_minmax(0,1.1fr)] lg:gap-x-10 lg:gap-y-6 lg:px-10 lg:py-8">
+      <header class="border-strict grid grid-cols-[minmax(0,1fr)] items-center gap-5 bg-panel/70 p-5 sm:p-7 lg:col-span-2 lg:grid-cols-[minmax(0,0.9fr)_minmax(0,1.1fr)] lg:gap-10">
+        <div>
         <p class="font-mono text-sm font-bold tracking-[0.12em] text-cyan">航海図で読むポート番号</p>
         <div class="mt-3 flex items-center justify-between gap-3">
           <h1 class="font-pirata text-[clamp(2.6rem,13.5vw,4.25rem)] leading-none whitespace-nowrap text-mist">Anchor Ports</h1>
@@ -31,23 +33,29 @@ const h3 = "font-mono text-base font-bold text-cyan";
         </div>
         <p class="mt-4 font-mono text-base leading-7 text-mist/80"><Phrases text="ポートは有限の停泊地だ。秩序を乱せば船は衝突し、サービスは沈む。よく出会う番号の用途と、奪った代償をここに記す。" /></p>
 
-        <form class="mt-5" role="search" data-search>
-          <label for="q" class="font-mono text-sm font-bold text-cyan">停泊地を探す</label>
-          <input id="q" type="search" class="chart-input mt-1.5" placeholder="番号か名前（例：8080、メール）" autocomplete="off" enterkeyhint="go" />
-          <p class="mt-2 font-mono text-sm leading-6 text-mist/80 empty:hidden" role="status" data-status></p>
-        </form>
 
-        <a href="#aground" class={`mt-1 inline-flex min-h-11 items-center font-mono text-sm text-gold ${link}`}>「使用中」「つながらない」と出たら</a>
+          <form class="mt-5" role="search" data-search>
+            <label for="q" class="font-mono text-sm font-bold text-cyan">停泊地を探す</label>
+            <input id="q" type="search" class="chart-input mt-1.5" placeholder="番号か名前（例：8080、メール）" autocomplete="off" enterkeyhint="go" />
+            <p class="mt-2 font-mono text-sm leading-6 text-mist/80 empty:hidden" role="status" data-status></p>
+          </form>
 
-        <nav class="mt-3 grid gap-3" aria-label="停泊地の一覧">
+          <a href="#aground" class={`mt-1 inline-flex min-h-11 items-center font-mono text-sm text-gold ${link}`}>「使用中」「つながらない」と出たら</a>
+        </div>
+        <HarborChart><Phrases text="番号のある所までが、開けてよい範囲だ。奥へ行くほど、入れる相手は少ない。" /></HarborChart>
+      </header>
+
+      <div class="chart-panel border-strict bg-panel/70 p-5 sm:p-7 lg:sticky lg:top-4 lg:self-start">
+        <nav class="grid gap-3" aria-label="停泊地の一覧">
           {seas.map(([sea, numbers]) => (
             <div data-sea>
-              <h2 class="font-mono text-sm font-bold text-cyan">{sea}</h2>
+              <h2 class="sea-name">{sea}</h2>
               <ul class="mt-1.5 flex flex-wrap gap-1.5">
                 {numbers.map((n) => (
                   <li data-number={n}>
-                    <a href={`#${n}`} class:list={["berth", byNumber.get(n)!.severity === "critical" && "berth--critical"]}>
+                    <a href={`#${n}`} class="berth" data-severity={byNumber.get(n)!.severity}>
                       <span class="font-bold text-mist">{byNumber.get(n)!.label ?? n}</span> {byNumber.get(n)!.name.replace("Alternate", "予備")}
+                      <span class="sr-only">（危険度 {severity[byNumber.get(n)!.severity].label}）</span>
                     </a>
                   </li>
                 ))}
@@ -59,12 +67,12 @@ const h3 = "font-mono text-base font-bold text-cyan";
       </div>
 
       <div class="grid content-start gap-4">
-        <div class="reserved-zone border-strict p-5">
+        <div class="border-strict bg-panel/80 p-5">
           <h2 class="font-mono text-sm font-bold tracking-[0.12em] text-gold">危険度の読み方</h2>
           <p class="mt-2 font-mono text-[0.9375rem] leading-7 text-mist/85"><Phrases text="危険度は、外洋（インターネット）へ開けたときの危なさだ。斜線の停泊地は最大。社内や VPN の内側に留めよ。だれに開けてよいかは、札の「入港を許す相手」に従え。" /></p>
           <ul class="mt-3 flex flex-wrap gap-x-5 gap-y-2 font-mono text-sm text-mist/85">
-            {Object.values(severity).map((s) => (
-              <li class="inline-flex items-center gap-2"><span class:list={["border bg-panel px-2 py-0.5 font-bold", s.class]}>{s.label}</span>{s.note}</li>
+            {Object.entries(severity).map(([level, s]) => (
+              <li class="inline-flex items-center gap-2"><span class:list={["border bg-panel px-2.5 pt-1 pb-0.5 font-bold", s.class, level === "critical" && "berth-mark"]}>{s.label}</span>{s.note}</li>
             ))}
           </ul>
         </div>
@@ -148,7 +156,12 @@ const h3 = "font-mono text-base font-bold text-cyan";
           <span class="slate-twin-link__label">双子のサイト</span>
           <span class="slate-twin-link__title">Slate Errors</span>
           <span class="slate-twin-link__copy break-keep">放課後の黒板で、<wbr />HTTPエラーを学び直す。</span>
-          <span class="slate-twin-link__arrow" aria-hidden="true">→</span>
+          {/* Slate Errors の 404 の絵（破られた教科書） */}
+          <svg class="slate-twin-link__drawing" viewBox="0 0 120 72" aria-hidden="true">
+            <path d="M60 21C50 13 32 13 18 18V58C32 53 50 53 60 61M26 27C35 24.5 44 25 52 28.5M26 36C35 33.5 44 34 52 37.5M26 45C35 42.5 44 43 52 46.5M60 61C70 53 88 53 102 58" />
+            <path stroke-dasharray="3 5" d="M74 15.5C84 14 93 15 102 18V58" />
+            <path class="slate-twin-link__tear" d="M60 21L69 17L65 24L71 30L65 35L70 42L64 47L68 54L60 61" />
+          </svg>
         </a>
       </div>
     </div>
@@ -174,6 +187,7 @@ const h3 = "font-mono text-base font-bold text-cyan";
   const seas = [...document.querySelectorAll<HTMLElement>("[data-sea]")];
 
   const search = () => {
+    document.body.toggleAttribute("data-searching", !!input.value.trim());
     const hits = new Set(cards.filter((c) => matches(c.dataset.words!, input.value)).map((c) => c.id));
     cards.forEach((c) => (c.hidden = !hits.has(c.id)));
     berths.forEach((b) => (b.hidden = !hits.has(b.dataset.number!)));

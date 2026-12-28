@@ -25,6 +25,8 @@
   /* 文字用の赤（同じ色相で、読める明るさ） */
   --color-danger-ink: #ff6b7f;
 
+  --hatch: repeating-linear-gradient(-45deg, var(--color-danger-ink) 0 5px, transparent 5px 11px);
+
   --shadow-neon: 0 0 0 1px rgb(237 248 255 / 0.28), 0 0 34px rgb(138 183 201 / 0.16);
   --shadow-danger: 0 0 0 1px rgb(255 61 87 / 0.42), 0 0 28px rgb(255 61 87 / 0.18);
 }
@@ -88,18 +90,128 @@
     clip-path: polygon(0 0, calc(100% - 14px) 0, 100% 14px, 100% 100%, 14px 100%, 0 calc(100% - 14px));
   }
 
-  /* 斜線は上の帯だけはっきり引き、文章の下では薄くする */
+  /* 立入注意の斜線。文の後ろには引かず、上の帯だけにする */
   .reserved-zone {
-    background-image:
-      linear-gradient(180deg, transparent 2.5rem, rgb(6 36 61 / 0.86) 6.5rem),
-      repeating-linear-gradient(
-        -45deg,
-        rgb(255 198 92 / 0.18) 0,
-        rgb(255 198 92 / 0.18) 8px,
-        transparent 8px,
-        transparent 18px
-      ),
-      linear-gradient(180deg, rgb(6 36 61 / 0.9), rgb(3 16 31 / 0.86));
+    background-image: var(--hatch);
+    background-repeat: no-repeat;
+    background-size: 100% 10px;
+    padding-top: calc(1.25rem + 8px);
+  }
+
+  /* 港の海図 */
+  .harbor {
+    margin: 0 auto;
+    max-width: 35rem;
+    width: 100%;
+  }
+
+  .harbor svg {
+    display: block;
+    overflow: hidden;
+    width: 100%;
+  }
+
+  .harbor figcaption {
+    color: rgb(217 247 255 / 0.85);
+    font-family: var(--font-mono);
+    font-size: 0.875rem;
+    line-height: 1.6;
+    margin-top: 0.6rem;
+  }
+
+  .harbor path {
+    fill: none;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+
+  /* 門を越えるたびに、海の色が濃くなる */
+  .harbor .harbor__water {
+    fill: rgb(0 210 255 / 0.09);
+  }
+
+  .harbor .harbor__land path {
+    fill: #0f3049;
+    stroke: var(--color-moon);
+    stroke-width: 1.5;
+  }
+
+  .harbor .harbor__depth {
+    stroke: rgb(138 183 201 / 0.45);
+    stroke-dasharray: 2 5;
+  }
+
+  /* 門の灯は、外から順に 1 回だけともる */
+  .harbor .harbor__light {
+    animation: light-up 500ms ease-out calc(600ms + var(--i) * 450ms) backwards;
+    filter: drop-shadow(0 0 4px var(--color-gold));
+    stroke: var(--color-gold);
+    stroke-width: 6;
+  }
+
+  @keyframes light-up {
+    from {
+      filter: none;
+      stroke: var(--color-moon-dim);
+    }
+    50% {
+      filter: drop-shadow(0 0 10px var(--color-gold));
+    }
+  }
+
+  .harbor .harbor__boat {
+    fill: var(--color-panel);
+    stroke: var(--color-moon);
+    stroke-width: 1.8;
+  }
+
+  .harbor text {
+    fill: var(--color-mist);
+    font-family: var(--font-mono);
+    font-size: 14px;
+  }
+
+  .harbor__zone text {
+    fill: var(--color-cyan);
+    font-weight: 700;
+  }
+
+  .harbor .harbor__mark {
+    font-weight: 700;
+  }
+
+  .harbor circle {
+    fill: var(--color-cyan);
+  }
+
+  @media (width >= 64rem) {
+    .harbor text {
+      font-size: 11.5px;
+    }
+  }
+
+  /* 探している間は、スマホでは海図をたたんで、見つけた停泊地を欄のすぐ下に出す */
+  @media (width < 64rem) {
+    [data-searching] .harbor {
+      display: none;
+    }
+  }
+
+  /* 海域の名前。右へ境界線を延ばす */
+  .sea-name {
+    align-items: center;
+    color: var(--color-cyan);
+    display: flex;
+    font-family: var(--font-mono);
+    font-size: 0.9375rem;
+    font-weight: 700;
+    gap: 0.75rem;
+  }
+
+  .sea-name::after {
+    border-top: 1px dashed rgb(138 183 201 / 0.5);
+    content: "";
+    flex: 1;
   }
 
   .moon-anchor {
@@ -193,8 +305,12 @@
     transition: background-color 0.2s, border-color 0.2s, transform 0.2s;
   }
 
-  .berth--critical {
-    border-left: 4px solid var(--color-danger);
+  /* 危険度が最大の停泊地は、札にも一覧にも、上に斜線の帯を引く */
+  .berth-mark,
+  .berth[data-severity="critical"] {
+    background-image: var(--hatch);
+    background-repeat: no-repeat;
+    background-size: 100% 5px;
   }
 
   @media (hover: hover) {
@@ -278,7 +394,7 @@
     color: var(--color-chalk-white);
     display: grid;
     gap: 0.35rem;
-    padding: 1rem;
+    padding: 1.5rem 1.75rem;
     place-items: center;
     position: relative;
     text-align: center;
@@ -320,7 +436,7 @@
   .slate-twin-link__label,
   .slate-twin-link__title,
   .slate-twin-link__copy,
-  .slate-twin-link__arrow {
+  .slate-twin-link__drawing {
     position: relative;
     z-index: 1;
   }
@@ -346,11 +462,16 @@
     line-height: 1.7;
   }
 
-  .slate-twin-link__arrow {
-    color: var(--color-chalk-amber);
-    font-family: var(--font-chalk);
-    font-size: 1.4rem;
-    line-height: 1;
-    margin-top: 0.15rem;
+  .slate-twin-link__drawing {
+    fill: none;
+    stroke: var(--color-chalk-white);
+    stroke-linecap: round;
+    stroke-linejoin: round;
+    stroke-width: 2.4;
+    width: 6.5rem;
+  }
+
+  .slate-twin-link__tear {
+    stroke: var(--color-chalk-amber);
   }
 }

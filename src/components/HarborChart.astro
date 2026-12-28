@@ -1,0 +1,30 @@
+---
+// 港の海図。番号の場所が「開けてよい範囲」。札の「入港を許す相手」と合わせる（data/ports.ts の allow）
+const label = "港の海図。左の外洋がインターネットで、だれにでも開けてよい 443・80・25 がある。門を 1 つ越えた港の口は決めた相手だけで、22 と 6443。2 つ越えた内港は社内と VPN の内側で、3306・3389・5432。3 つ越えた自分の船は自分の機械だけで、3000。";
+const marks: [number, number, number][] = [
+  [443, 14, 70], [80, 38, 94], [25, 14, 118],
+  [22, 142, 74], [6443, 136, 102],
+  [3306, 222, 62], [3389, 222, 86], [5432, 222, 110],
+  [3000, 306, 112],
+];
+/** 門（防波堤の切れ目）の場所。外から順に灯がともる */
+const gates = [124, 199, 286];
+---
+<figure class="harbor">
+  <svg viewBox="0 0 364 144" role="img" aria-label={label}>
+    <path class="harbor__water" d="M124 30H370V130H124Z" />
+    <path class="harbor__water" d="M199 30H370V130H199Z" />
+    <path class="harbor__water" d="M286 30H370V130H286Z" />
+    <path class="harbor__depth" d="M104 46C99 58 106 68 105 80S98 118 104 132 98 152 100 164M86 48C81 62 88 70 88 82S81 118 87 134 82 152 84 164" />
+    <g class="harbor__land">
+      <path d="M118 -4C122 10 115 20 121 32V63Q124 68 127 63V43C142 38 160 45 176 41S192 42 196 42V63Q199 68 202 63V42C220 37 240 45 256 41S276 41 283 42V63Q286 68 289 63V43C308 38 336 46 370 42V-4Z" />
+      <path d="M114 166C110 152 120 142 121 130V97Q124 92 127 97V121C144 126 160 118 176 122S192 121 196 121V97Q199 92 202 97V121C220 126 240 118 256 122S276 121 283 121V97Q286 92 289 97V121C308 126 336 118 370 122V166Z" />
+    </g>
+    {gates.map((x, i) => <path class="harbor__light" style={`--i:${i}`} d={`M${x} 63V63.1M${x} 97V97.1`} />)}
+    <path class="harbor__boat" d="M306 80H348L341 92H313ZM325 80V60L340 75H325" />
+    <g class="harbor__zone"><text x="10" y="16">外洋</text><text x="128" y="16">港の口</text><text x="206" y="16">内港</text><text x="292" y="16">自分の船</text></g>
+    <g class="harbor__who"><text x="10" y="33">インターネット</text><text x="128" y="33">決めた相手</text><text x="206" y="33">社内・VPN</text><text x="292" y="33">自分の機械</text></g>
+    {marks.map(([n, x, y]) => <><circle cx={x + 3} cy={y - 4.5} r="2.6" /><text class="harbor__mark" x={x + 9} y={y}>{n}</text></>)}
+  </svg>
+  <figcaption><slot /></figcaption>
+</figure>
