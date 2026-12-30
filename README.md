@@ -41,3 +41,9 @@ npm test         # 番号の重複・一覧の抜け・絞り込みの確かめ
 
 - [slate-errors](https://riumu.net/slate-errors/) — 放課後の黒板で、HTTP エラーを学び直す
 - [prism-flags](https://torifo.github.io/prism-flags/) — 同じフラグがツールによってどう変わるかを見比べる
+
+## ライセンス
+
+© 2026 torifo. All rights reserved.
+
+無断での利用・改変・再配布はできません。
